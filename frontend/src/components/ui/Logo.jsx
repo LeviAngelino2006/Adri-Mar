@@ -1,3 +1,4 @@
+import { MARCA } from '../../constants/marca';
 import './Logo.css';
 
 // Logo del sistema: el ícono del odómetro (docs/logo/logo-icono.svg, inline
@@ -15,7 +16,7 @@ function Logo({ tamano = 36, variante = 'claro', soloIcono = false, className = 
   const fondoIcono = FONDO_ICONO[variante] ?? FONDO_ICONO.claro;
 
   return (
-    <div className={clases} style={{ '--logo-tamano': `${tamano}px` }} role="img" aria-label="Adri-Mar Gestión Online">
+    <div className={clases} style={{ '--logo-tamano': `${tamano}px` }} role="img" aria-label={MARCA.nombreCompleto}>
       <svg className="logo-icono" viewBox="0 0 48 48" width={tamano} height={tamano} aria-hidden="true" focusable="false">
         <rect width="48" height="48" rx="11" fill={fondoIcono} />
         <path d="M33.19 21.81 A13 13 0 0 1 37 31" fill="none" stroke="#6584ce" strokeWidth="3.6" strokeLinecap="round" />
@@ -25,8 +26,8 @@ function Logo({ tamano = 36, variante = 'claro', soloIcono = false, className = 
       </svg>
       {!soloIcono && (
         <span className="logo-texto">
-          <span className="logo-nombre">Adri-Mar</span>
-          <span className="logo-bajada">Gestión Online</span>
+          <span className="logo-nombre">{MARCA.nombre}</span>
+          <span className="logo-bajada">{MARCA.bajada}</span>
         </span>
       )}
     </div>

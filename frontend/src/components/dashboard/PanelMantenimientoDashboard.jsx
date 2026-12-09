@@ -5,7 +5,8 @@ import Button from '../ui/Button';
 import EstadoCarga from '../ui/EstadoCarga';
 import EstadoBadge from '../ui/EstadoBadge';
 import { ESTADOS_SERVICE } from '../../constants/mantenimiento';
-import { detalleEstadoService, textoAlertas } from '../../utils/mantenimiento';
+import { contarAlertas, detalleEstadoService, textoAlertas } from '../../utils/mantenimiento';
+import { useInformarUrgencia } from './resumenUrgenciasContext';
 
 const MAX_MANTENIMIENTO_INICIAL = 5;
 
@@ -17,11 +18,13 @@ function PanelMantenimientoDashboard({ carga }) {
 
   const alertas = carga.cargando || carga.error ? [] : (carga.datos?.mantenimiento?.alertas ?? []);
   const resumen = textoAlertas(alertas);
+
+  useInformarUrgencia('servicesVencidos', carga.cargando || carga.error ? undefined : contarAlertas(alertas).vencidos);
   const visibles = mostrarTodos ? alertas : alertas.slice(0, MAX_MANTENIMIENTO_INICIAL);
   const restantes = alertas.length - MAX_MANTENIMIENTO_INICIAL;
 
   return (
-    <Card className="dashboard-panel" role="region" aria-label="Mantenimiento">
+    <Card id="panel-mantenimiento" className="dashboard-panel" role="region" aria-label="Mantenimiento">
       <div className="dashboard-panel-header">
         <h2>Mantenimiento</h2>
         {!carga.cargando && !carga.error && resumen && <span className="dashboard-resumen">{resumen}</span>}
@@ -34,12 +37,7 @@ function PanelMantenimientoDashboard({ carga }) {
         que="las alertas de mantenimiento"
         vacio={
           alertas.length === 0 && (
-            <div className="dashboard-empty">
-              <span>Flota al día</span>
-              <span className="dashboard-empty-hint">
-                Ningún vehículo tiene el service vencido ni próximo
-              </span>
-            </div>
+            <div className="dashboard-empty">Flota al día</div>
           )
         }
       >

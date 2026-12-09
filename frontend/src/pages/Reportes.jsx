@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import Layout from '../components/Layout';
+import { MARCA } from '../constants/marca';
 import IconoVehiculo from '../components/IconoVehiculo';
 import { ListadoCard, ListadoHeader, ListadoToolbar } from '../components/Listado';
 import FichaVehiculoReporte from '../components/reportes/FichaVehiculoReporte';
@@ -276,7 +277,7 @@ function Reportes() {
           <ListadoHeader titulo="Reportes" />
 
           <div className="reporte-encabezado-impresion">
-            <p className="reporte-encabezado-impresion-marca">Adri-Mar Gestión Online</p>
+            <p className="reporte-encabezado-impresion-marca">{MARCA.nombreCompleto}</p>
             <h2>Reporte de km y viajes por vehículo</h2>
             <p className="reporte-encabezado-impresion-meta">
               Período: {rangoTexto} · Emitido: {formatearFechaCorta(fechaEmision)}

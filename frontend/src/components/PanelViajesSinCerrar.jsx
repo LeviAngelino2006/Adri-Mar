@@ -17,6 +17,7 @@ import {
   viajesSinCerrar,
 } from '../utils/viajesSinCerrar';
 import { destinoFichaViaje } from '../utils/vistasViajes';
+import { useInformarUrgencia } from './dashboard/resumenUrgenciasContext';
 
 // Lo que muestra el panel según su estado, sin lógica de carga ni de
 // navegación: cargando, error (con "Reintentar", ver EstadoCarga) o las filas.
@@ -75,10 +76,12 @@ function PanelViajesSinCerrar() {
   const viajes = carga.datos ?? [];
   const [ahora] = useState(() => Date.now());
 
+  useInformarUrgencia('sinCerrar', carga.cargando || carga.error ? undefined : viajes.length);
+
   if (!carga.cargando && !carga.error && viajes.length === 0) return null;
 
   return (
-    <Card className="dashboard-panel" role="region" aria-label="Sin cerrar">
+    <Card id="panel-sin-cerrar" className="dashboard-panel" role="region" aria-label="Sin cerrar">
       <div className="dashboard-panel-header">
         <div className="dashboard-panel-titulo">
           <h2>Sin cerrar</h2>
