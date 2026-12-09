@@ -5,6 +5,7 @@ import {
   FIRMANTES,
   TEXTO_INTRODUCCION,
 } from '../../constants/presupuesto';
+import { MARCA } from '../../constants/marca';
 import { aCentavos } from '../../utils/importes';
 import { ACLARACION_IVA } from '../../utils/ivaPresupuesto';
 import { formatearPesos } from '../../utils/moneda';
@@ -189,9 +190,9 @@ function PresupuestoPDF({ presupuesto, token }) {
   return (
     <Document
       title={`Presupuesto - ${presupuesto.cliente.nombre}`}
-      author="Adri Mar Viajes"
-      creator="Adri-Mar Gestión"
-      producer="Adri-Mar Gestión"
+      author={MARCA.empresa}
+      creator={MARCA.producto}
+      producer={MARCA.producto}
       language="es-AR"
       creationDate={creado}
       modificationDate={creado}

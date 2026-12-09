@@ -12,7 +12,7 @@
 
   /* Neutros */
   --color-text: #1e293b;
-  --color-text-secondary: #64748b;
+  --color-text-secondary: #556274;
   --color-border: #e2e8f0;
   --color-bg: #f8fafc;
   --color-surface: #ffffff;
@@ -38,13 +38,16 @@
   --state-error-border: #fca5a5;
   --state-error-solid: #dc2626;
   --state-error-strong: #991b1b;
-  --state-info-text: var(--brand-700);
-  --state-info-bg: var(--brand-50);
-  --state-info-border: var(--brand-200);
+  /* Info y Programado tienen su azul propio, igual al de marca hoy. Una empresa
+     con otro color de marca no debe cambiar lo que significa "Programado". */
+  --state-info-text: #042a85;
+  --state-info-bg: #f2f5fc;
+  --state-info-border: #b4c5ef;
+  --state-info-solid: #0535a6;
 
   /* Estados de viaje y vehículo (puntos de EstadoDot) */
   --viaje-a-confirmar: var(--state-neutral-text);
-  --viaje-programado: var(--brand-600);
+  --viaje-programado: var(--state-info-solid);
   --viaje-en-viaje: var(--state-warning-solid);
   --viaje-finalizado: var(--state-success-solid);
   --viaje-cancelado: var(--state-error-solid);

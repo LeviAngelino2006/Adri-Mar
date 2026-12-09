@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import Button from './ui/Button';
 import ControlSegmentado from './ui/ControlSegmentado';
 import './Listado.css';
@@ -37,13 +38,32 @@ export function ListadoHeader({ titulo }) {
 //   accion:   { etiqueta, onClick } ("Crear vehículo"); debajo de 640px se ve
 //             solo el "+" y la etiqueta queda para los lectores de pantalla.
 export function ListadoToolbar({ busqueda, filtros, vistas, accion }) {
+  const buscadorRef = useRef(null);
+  const hayBuscador = Boolean(busqueda);
+
+  // "/" lleva el foco al buscador, salvo que ya se esté escribiendo en un campo.
+  useEffect(() => {
+    if (!hayBuscador) return undefined;
+    const alTeclear = (e) => {
+      if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
+      const el = e.target;
+      if (el instanceof window.HTMLElement && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))) return;
+      e.preventDefault();
+      buscadorRef.current?.focus();
+    };
+    document.addEventListener('keydown', alTeclear);
+    return () => document.removeEventListener('keydown', alTeclear);
+  }, [hayBuscador]);
+
   return (
     <div className="listado-toolbar">
       {busqueda && (
         <div className="listado-buscar">
           {ICONO_LUPA}
           <input
+            ref={buscadorRef}
             type="text"
+            aria-keyshortcuts="/"
             value={busqueda.valor}
             onChange={(e) => busqueda.onChange(e.target.value)}
             placeholder={busqueda.placeholder}

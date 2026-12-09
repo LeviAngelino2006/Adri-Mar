@@ -443,7 +443,7 @@ describe('estados vacíos del Dashboard', () => {
     const bloques = fuente.match(/<div className="dashboard-empty">[\s\S]*?<\/div>/g) || [];
     assert.equal(bloques.length, 2);
     assert.match(bloques[0], />No tenés viajes pendientes</);
-    assert.match(bloques[1], /Sin alertas por ahora[\s\S]*dashboard-empty-hint/);
+    assert.match(bloques[1], />Sin alertas por ahora</);
     for (const bloque of bloques) assert.ok(!/<svg|ICONO_/.test(bloque), bloque);
   });
 });

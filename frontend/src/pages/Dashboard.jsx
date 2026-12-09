@@ -17,6 +17,8 @@ import PanelViajesPorConfirmar from '../components/PanelViajesPorConfirmar';
 import PanelViajesDeHoy from '../components/PanelViajesDeHoy';
 import PanelViajesSinCerrar from '../components/PanelViajesSinCerrar';
 import PanelMantenimientoDashboard from '../components/dashboard/PanelMantenimientoDashboard';
+import ResumenUrgencias, { ResumenUrgenciasProvider } from '../components/dashboard/ResumenUrgencias';
+import { useInformarUrgencia } from '../components/dashboard/resumenUrgenciasContext';
 import FechaTile from '../components/FechaTile';
 import { ESTADOS_VIAJE } from '../constants/estadosViaje';
 import { formatearDiaYHora, formatearHorarioViaje, nombreVehiculo } from '../utils/viajeFormato';
@@ -261,6 +263,8 @@ function SeccionDocumentacion() {
   const visibles = mostrarTodos ? documentos : documentos.slice(0, MAX_DOCUMENTOS_INICIAL);
   const restantes = documentos.length - MAX_DOCUMENTOS_INICIAL;
 
+  useInformarUrgencia('docsVencidos', alertas ? alertas.vencidos : undefined);
+
   function irADocumentacion(doc) {
     if (doc.categoria === 'VEHICULO') {
       navigate(`/documentacion?vehiculoId=${doc.vehiculo.id}`);
@@ -270,7 +274,7 @@ function SeccionDocumentacion() {
   }
 
   return (
-    <Card className="dashboard-panel">
+    <Card id="panel-documentacion" className="dashboard-panel">
       <div className="dashboard-panel-header">
         <h2>Documentación</h2>
         {alertas && !sinAlertas && <span className="dashboard-resumen">{resumenAlertas(alertas)}</span>}
@@ -282,12 +286,7 @@ function SeccionDocumentacion() {
         que="las alertas de documentación"
         vacio={
           sinAlertas && (
-            <div className="dashboard-empty">
-              <span>Sin alertas por ahora</span>
-              <span className="dashboard-empty-hint">
-                Toda la documentación registrada de vehículos y choferes está al día
-              </span>
-            </div>
+            <div className="dashboard-empty">Sin alertas por ahora</div>
           )
         }
       >
@@ -340,7 +339,8 @@ function SeccionOperacion({ esGestor }) {
   return (
     <>
       {esGestor ? (
-        <>
+        <ResumenUrgenciasProvider>
+          <ResumenUrgencias />
           <PanelViajesDeHoy />
           <div className="dashboard-columnas">
             {/* Columna izquierda: pendientes de viaje (Viajes por confirmar y Sin cerrar). */}
@@ -354,7 +354,7 @@ function SeccionOperacion({ esGestor }) {
               <SeccionDocumentacion />
             </div>
           </div>
-        </>
+        </ResumenUrgenciasProvider>
       ) : (
         <PanelMantenimientoDashboard carga={cargaIndicadores} />
       )}

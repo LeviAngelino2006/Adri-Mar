@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useReducer, useState } from 'react';
+import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { PERFILES } from '../constants/perfiles';
@@ -103,14 +103,42 @@ function Layout({ children }) {
   const seccionActual =
     itemDeRuta(navItems, pathname)?.label ?? (pathname === RUTA_MI_PERFIL ? 'Mi perfil' : undefined);
 
+  const botonMenuRef = useRef(null);
+  const menuRef = useRef(null);
+  // Para devolver el foco al botón solo cuando el menú se cierra, no al montar.
+  const menuEstuvoAbierto = useRef(false);
+
   function cerrarMenu() {
     setMenuAbierto(false);
   }
 
+  // Menú del celular: al abrirlo el foco pasa al primer enlace; Esc lo cierra y
+  // devuelve el foco al botón que lo abrió. Mientras está abierto, el contenido
+  // queda inerte (ver <main>), así Tab no sale hacia lo que el menú tapa.
+  useEffect(() => {
+    if (menuAbierto) {
+      menuEstuvoAbierto.current = true;
+      menuRef.current?.querySelector('a')?.focus();
+      const alTeclear = (e) => {
+        if (e.key === 'Escape') setMenuAbierto(false);
+      };
+      document.addEventListener('keydown', alTeclear);
+      return () => document.removeEventListener('keydown', alTeclear);
+    }
+    if (menuEstuvoAbierto.current) {
+      menuEstuvoAbierto.current = false;
+      botonMenuRef.current?.focus();
+    }
+  }, [menuAbierto]);
+
   return (
     <div className="layout">
+      <a href="#contenido-principal" className="layout-saltar">
+        Saltar al contenido
+      </a>
       <header className="layout-topbar">
         <button
+          ref={botonMenuRef}
           type="button"
           className="layout-menu-toggle"
           aria-expanded={menuAbierto}
@@ -118,7 +146,9 @@ function Layout({ children }) {
           onClick={() => setMenuAbierto((abierto) => !abierto)}
         >
           <span className="sr-only">{menuAbierto ? 'Cerrar menú' : 'Abrir menú'}</span>
-          <span aria-hidden="true">☰</span>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
         </button>
         <Logo tamano={32} />
         {seccionActual && <span className="layout-topbar-seccion">{seccionActual}</span>}
@@ -128,7 +158,7 @@ function Layout({ children }) {
         <div className="layout-backdrop" onClick={cerrarMenu} aria-hidden="true" />
       )}
 
-      <aside id="layout-sidebar" className={`layout-sidebar${menuAbierto ? ' layout-sidebar-open' : ''}`}>
+      <aside id="layout-sidebar" ref={menuRef} className={`layout-sidebar${menuAbierto ? ' layout-sidebar-open' : ''}`}>
         <div className="layout-sidebar-brand">
           <Logo tamano={36} />
         </div>
@@ -168,7 +198,7 @@ function Layout({ children }) {
         </div>
       </aside>
 
-      <main className="layout-content">
+      <main id="contenido-principal" tabIndex={-1} inert={menuAbierto} className="layout-content">
         <div role="status" aria-live="polite">
           {cargasLentas > 0 && <CargaColectivo className="carga-colectivo-pagina" />}
         </div>

@@ -22,7 +22,7 @@
 
 .proximos-viajes-dia {
   margin: 0 0 var(--space-1);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -39,7 +39,7 @@
   align-items: center;
   gap: var(--space-3);
   padding: var(--space-3) 0;
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   color: var(--color-text-secondary);
 }
 
@@ -70,7 +70,7 @@
 
 .dashboard-panel h2 {
   margin: 0 0 var(--space-4);
-  font-size: 1.0625rem;
+  font-size: 1.125rem;
 }
 
 /* Estados vacíos del Dashboard: solo texto gris centrado, sin ícono. */
@@ -82,11 +82,6 @@
   gap: var(--space-1);
   padding: var(--space-3) var(--space-2);
   text-align: center;
-  color: var(--color-text-secondary);
-}
-
-.dashboard-empty-hint {
-  font-size: 0.8125rem;
   color: var(--color-text-secondary);
 }
 
@@ -128,7 +123,7 @@
 }
 
 .viaje-en-curso-hora small {
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 400;
   color: var(--color-text-secondary);
 }
@@ -162,11 +157,17 @@
   border-top: 1px solid var(--color-border);
 }
 
-/* Viaje en curso: acciones del pie. */
+/* Viaje en curso: acciones del pie. El chofer las toca con una mano, a menudo
+   al sol: Comenzar y Finalizar son más altos que el mínimo de 44px. */
 .viaje-en-curso-acciones {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
+}
+
+.viaje-en-curso-acciones .btn,
+.proximos-viajes-accion {
+  min-height: 52px;
 }
 
 /* Próximos viajes: el área de información abre la ficha del viaje. */
@@ -217,6 +218,9 @@
    Documentación. Comparten la lista de filas clickeables (.dashboard-fila). */
 .dashboard-panel {
   margin-bottom: var(--space-5);
+  /* Los enlaces del resumen de arriba llevan al panel: que no quede debajo de
+     la topbar sticky del celular. */
+  scroll-margin-top: calc(var(--space-12) + var(--space-8));
 }
 
 .dashboard-panel-header {
@@ -344,7 +348,7 @@
 }
 
 .dashboard-fila-meta {
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   color: var(--color-text-secondary);
 }
 
@@ -360,7 +364,7 @@
 }
 
 .hora-col small {
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 400;
   color: var(--color-text-secondary);
 }

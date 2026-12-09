@@ -1,4 +1,5 @@
 import { Document, Page, StyleSheet, Text, View } from '@react-pdf/renderer';
+import { MARCA } from '../../constants/marca';
 import { formatearDesvio, formatearRangoPeriodo, partirTokenPdf } from '../../utils/reporteKm';
 import { formatearFechaCorta, formatearKm } from '../../utils/viajeFormato';
 
@@ -155,9 +156,9 @@ function ReporteKmPDF({ reporte, itemsVisibles, esFiltrado = false, emitidoEl })
   return (
     <Document
       title={`Reporte de km y viajes - ${periodo.desde} a ${periodo.hasta}`}
-      author="Adri Mar Viajes"
-      creator="Adri-Mar Gestión"
-      producer="Adri-Mar Gestión"
+      author={MARCA.empresa}
+      creator={MARCA.producto}
+      producer={MARCA.producto}
       language="es-AR"
       creationDate={emitidoEl}
       modificationDate={emitidoEl}
@@ -166,7 +167,7 @@ function ReporteKmPDF({ reporte, itemsVisibles, esFiltrado = false, emitidoEl })
         <View style={estilos.encabezado}>
           <View>
             <Text style={estilos.marca} hyphenationCallback={sinGuiones}>
-              Adri-Mar Gestión Online
+              {MARCA.nombreCompleto}
             </Text>
             <Text style={estilos.titulo} hyphenationCallback={sinGuiones}>
               Reporte de km y viajes por vehículo
@@ -350,7 +351,7 @@ function ReporteKmPDF({ reporte, itemsVisibles, esFiltrado = false, emitidoEl })
         )}
 
         <View style={estilos.pie} fixed>
-          <Text hyphenationCallback={sinGuiones}>Adri-Mar Gestión Online · Reporte operativo de flota</Text>
+          <Text hyphenationCallback={sinGuiones}>{MARCA.nombreCompleto} · Reporte operativo de flota</Text>
           <Text hyphenationCallback={sinGuiones} render={({ pageNumber, totalPages }) => `Página ${pageNumber} de ${totalPages}`} />
         </View>
       </Page>

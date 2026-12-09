@@ -79,7 +79,8 @@
    .listado-buscar para ganarle. */
 @container listado-toolbar (max-width: 399px) {
   .listado-buscar {
-    flex-basis: 100px;
+    flex-basis: 100%;
+    max-width: none;
   }
 }
 
@@ -307,7 +308,7 @@ button.listado-card:focus-visible {
 .listado-card-bajada,
 .listado-card-detalle {
   color: var(--color-text-secondary);
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
 }
 
 .listado-card-bajada {
@@ -350,7 +351,7 @@ button.listado-card:focus-visible {
 
 .listado-dia {
   margin: 0 0 var(--space-3);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.04em;

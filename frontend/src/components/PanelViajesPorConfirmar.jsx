@@ -13,6 +13,7 @@ import { agruparPorConfirmar, rangoHoyYManana } from '../utils/viajesPorConfirma
 import { formatearHora } from '../utils/viajeFormato';
 import { puedeAvisarPorWhatsApp } from '../utils/whatsapp';
 import { useCarga } from '../hooks/useCarga';
+import { useInformarUrgencia } from './dashboard/resumenUrgenciasContext';
 import './PanelViajesPorConfirmar.css';
 
 function GrupoDia({ titulo, viajes, onConfirmar }) {
@@ -104,9 +105,11 @@ function PanelViajesPorConfirmar() {
 
   const { hoy, manana } = agruparPorConfirmar(viajes);
 
+  useInformarUrgencia('porConfirmar', carga.cargando || carga.error ? undefined : hoy.length + manana.length);
+
   return (
     <>
-      <Card className="dashboard-panel por-confirmar" role="region" aria-label="Viajes por confirmar">
+      <Card id="panel-por-confirmar" className="dashboard-panel por-confirmar" role="region" aria-label="Viajes por confirmar">
         <div className="dashboard-panel-header">
           <div className="dashboard-panel-titulo">
             <h2>Viajes por confirmar</h2>
